@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>كشف التسوس في الأسنان</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .upload-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #uploadForm {
+            margin-bottom: 20px;
+        }
+        #preview {
+            max-width: 100%;
+            margin-top: 20px;
+            display: none;
+        }
+        #result {
+            max-width: 100%;
+            margin-top: 20px;
+            display: none;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>نظام كشف التسوس في الأسنان</h1>
+        
+        <div class="upload-section">
+            <form id="uploadForm">
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                <button type="button" class="btn" onclick="document.getElementById('imageInput').click()">اختر صورة</button>
+                <button type="submit" class="btn" id="submitBtn" style="display: none;">تحليل الصورة</button>
+            </form>
+            
+            <div class="loading" id="loading">جاري التحليل...</div>
+            
+            <img id="preview" alt="معاينة الصورة">
+            <img id="result" alt="نتيجة التحليل">
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('preview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.getElementById('submitBtn').style.display = 'inline-block';
+                    document.getElementById('result').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const file = document.getElementById('imageInput').files[0];
+            if (!file) {
+                alert('الرجاء اختيار صورة أولاً');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const result = document.getElementById('result');
+                    result.src = URL.createObjectURL(blob);
+                    result.style.display = 'block';
+                } else {
+                    alert('حدث خطأ أثناء تحليل الصورة');
+                }
+            } catch (error) {
+                alert('حدث خطأ في الاتصال بالخادم');
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

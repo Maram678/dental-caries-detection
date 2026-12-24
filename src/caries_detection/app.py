@@ -47,7 +47,9 @@ def unique_filename(filename: str, allowed: tuple[str, ...]) -> str:
     extension = allowed_extension(filename, allowed)
     if extension is None:
         raise UploadError(f"Unsupported file type. Allowed: {', '.join(sorted(allowed))}.")
-    stem = secure_filename(filename.rsplit(".", 1)[0])
+    # Backslashes are path separators only on Windows; normalise them so the result is the same
+    # on every platform.
+    stem = secure_filename(filename.rsplit(".", 1)[0].replace("\\", "/"))
     prefix = uuid.uuid4().hex
     return f"{prefix}_{stem}.{extension}" if stem else f"{prefix}.{extension}"
 

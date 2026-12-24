@@ -1,0 +1,34 @@
+# Settings for the web app and the detector. Every key is optional; the values below are the
+# defaults. Point the app at another file with --config or the CARIES_CONFIG environment variable.
+
+# Fine-tuned YOLOv5s checkpoint. Not tracked in git; see "Model weights" in the README.
+# The CARIES_WEIGHTS environment variable overrides this path.
+weights: weights/best.pt
+
+# Where the YOLOv5 code comes from. Either "owner/repo:ref", which torch.hub downloads once and
+# caches, or the path of a local clone (works offline and lets you pin a commit).
+# The YOLOV5_SOURCE environment variable overrides this value.
+yolov5_source: ultralytics/yolov5:master
+
+# "" picks CUDA when available and CPU otherwise; "cpu" or "0" force a device.
+device: ""
+
+# Inference settings of the delivered app, matching the detect step of the training notebook.
+image_size: 416
+conf_threshold: 0.1
+iou_threshold: 0.45
+classes: [0]          # 0 = caries; the model's second class (1 = sounds) is filtered out
+max_detections: 1000
+
+# Highlight drawn over each detected box.
+overlay_color: [255, 0, 0]   # RGB
+overlay_alpha: 0.2
+
+# Upload limits.
+allowed_extensions: [jpg, jpeg, png, bmp, webp]
+max_upload_mb: 10
+
+# Uploads are processed in memory. Set a folder here to keep a copy of each upload and result
+# (under <save_dir>/uploads and <save_dir>/results). Leave empty for clinical images unless
+# you have a reason, and consent, to store them.
+save_dir:

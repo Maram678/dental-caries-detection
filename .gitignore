@@ -1,28 +1,31 @@
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
 *.egg-info/
-.installed.cfg
-*.egg
-.env
-.venv
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
 venv/
-ENV/
-uploads/*
-!uploads/.gitkeep
-results/*
-!results/.gitkeep
+.env
+
+# Model weights and checkpoints (distributed separately)
+*.pt
+*.pth
+*.onnx
+weights/*
+!weights/.gitkeep
+
+# YOLOv5 clone, training runs and outputs
+yolov5/
+runs/
+outputs/
+
+# Datasets and images; clinical photos must never be committed
+data/
+dataset/
+datasets/
+uploads/
+results/

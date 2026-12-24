@@ -1,0 +1,15 @@
+# Dataset description in YOLOv5 format. Copy to data.yaml and set `path`.
+#
+# The file used in the original run (data2.yaml) lives in a separate Kaggle dataset and is not
+# part of the sources this repository was built from. This example is reconstructed from the
+# run log: the folder names from the paths YOLOv5 scanned, the class names and their order from
+# the validation table and the detect step.
+
+path: /path/to/dataset      # folder that contains train/ and valid/
+train: train/images         # labels are read from train/labels
+val: valid/images           # labels are read from valid/labels
+# test: test/images         # uncomment to evaluate a labelled test split with val.py --task test
+
+names:
+  0: caries
+  1: sounds

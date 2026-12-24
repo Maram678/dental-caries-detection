@@ -1,11 +1,27 @@
-flask==2.0.1
-gunicorn==20.1.0
-opencv-python-headless==4.5.3.56
-numpy==1.21.2
-torch==1.9.0
-pillow==8.3.1
-gitpython>=3.1.30
-tqdm>=4.64.0
-requests>=2.23.0
-psutil>=5.9.5
-yaml>=0.2.5
+# Runtime dependencies. pyproject.toml reads this file, so `pip install -e .` installs the same list.
+
+# Web app
+flask>=3.0
+gunicorn>=22.0
+
+# Inference and image handling
+torch>=2.4
+torchvision>=0.19
+numpy>=1.23.5
+pillow>=10.3.0
+pyyaml>=6.0
+opencv-python-headless>=4.6.0
+
+# Needed only to import the YOLOv5 code that the checkpoint was pickled with (models/common.py and
+# utils/). YOLOv5's hub loader checks its own requirements.txt at load time and tries to
+# pip-install whatever is missing, so they are declared here instead. List taken from the
+# ultralytics/yolov5 master branch in December 2026.
+ultralytics
+pandas>=1.1.4
+seaborn>=0.11.0
+scipy>=1.4.1
+matplotlib>=3.3
+psutil
+requests>=2.32.2
+packaging
+setuptools>=70.0.0

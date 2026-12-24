@@ -67,7 +67,7 @@ There are two classes, `caries` and `sounds`. The second presumably marks sound 
 
 The author uploaded the dataset to Kaggle as `maramkhalid67/cariesdetection-dataset`.
 
-The photos come from the clinic project this tool was built for. The dataset is not included in this repository, and details of how the images were collected and labelled are not published here.
+The photos come from the clinic project this tool was built for. The dataset is not included in this repository, and how the images were collected and labelled was not documented at the time.
 
 Anyone reusing the data must check its licence and the consent under which the photos were taken. The folder layout and label format YOLOv5 expects are described in [`training/README.md`](training/README.md).
 

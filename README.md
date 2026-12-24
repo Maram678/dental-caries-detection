@@ -105,7 +105,7 @@ The install includes `ultralytics`, which current YOLOv5 code imports and which 
 
 ### Model weights
 
-The fine-tuned checkpoint (`best.pt`, about 14 MB) is not tracked in git. Download it from the [v1.0 release](https://github.com/Maram678/caries_Detection/releases/tag/v1.0) and put it at:
+The fine-tuned checkpoint (`best.pt`, about 14 MB) is not tracked in git. Download it from the [v1.0 release](https://github.com/Maram678/dental-caries-detection/releases/tag/v1.0) and put it at:
 
 ```
 weights/best.pt
@@ -175,7 +175,7 @@ The tests use generated images and a stand-in for the model. They need neither t
 ## Project structure
 
 ```
-caries_Detection/
+dental-caries-detection/
 ├── README.md
 ├── pyproject.toml
 ├── requirements.txt              # runtime dependencies, read by pyproject.toml
@@ -241,3 +241,7 @@ In the training notebook: comments translated to English; paths and settings mov
 - Training notebook: [CariesDetection_using_Yolo](https://www.kaggle.com/code/maramkhalid67/cariesdetection-using-yolo) on Kaggle. An inference-only notebook, [TestYoloModel](https://www.kaggle.com/code/maramkhalid67/testyolomodel), runs the same detect and overlay steps with the exported weights.
 - The model and training scripts are YOLOv5 by Glenn Jocher and Ultralytics (AGPL-3.0). The app follows YOLOv5's `detect.py` for preprocessing and post-processing.
 - The setup, train and detect cells of the notebook follow the public Roboflow tutorial notebook for training YOLOv5 on custom data. The overlay step and the web app were written for this project.
+
+## Licence
+
+Released under the [MIT License](LICENSE). This covers the code in this repository. The detector it loads is Ultralytics software under AGPL-3.0, whose terms apply to using the model.
